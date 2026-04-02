@@ -4,6 +4,7 @@ export const subscribeToMonitorV1: AppBlock = {
   name: "Subscribe to Monitor",
   description: "Subscribe to DataDog monitor events and alerts",
   category: "Monitors",
+  entrypoint: true,
 
   config: {
     monitor_id: {
