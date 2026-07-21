@@ -88,7 +88,7 @@ export const monitorId = defineDatadogInputConfig({
 
 export const eventId = defineDatadogInputConfig({
   name: "Event ID",
-  description: "The ID of the event",
+  description: "The UID of the event",
   type: "string",
   required: true,
   apiRequestFieldKey: "event_id",

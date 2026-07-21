@@ -9,9 +9,16 @@ export const monitorSchema = {
     tags: { type: "array", items: { type: "string" } },
     options: { type: "object" },
     created: { type: "string" },
+    created_at: { type: "number" },
     modified: { type: "string" },
     creator: { type: "object" },
     overall_state: { type: "string" },
+    overall_state_modified: { type: "string" },
+    priority: { type: "number" },
+    multi: { type: "boolean" },
+    org_id: { type: "number" },
+    draft_status: { type: "string" },
+    matching_downtimes: { type: "array", items: { type: "object" } },
   },
 };
 
