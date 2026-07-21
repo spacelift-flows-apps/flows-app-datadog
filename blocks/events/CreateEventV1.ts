@@ -11,7 +11,7 @@ import {
   relatedEventId,
 } from "./shared";
 import { tags } from "../shared";
-import { eventSchema } from "../../schemas/event";
+import { createdEventSchema } from "../../schemas/event";
 
 export const createEventV1 = defineDatadogBlock({
   name: "Create Event",
@@ -20,7 +20,7 @@ export const createEventV1 = defineDatadogBlock({
   method: "POST",
   endpoint: "/api/v1/events",
   useAppKey: false,
-  outputJsonSchema: eventSchema,
+  outputJsonSchema: createdEventSchema,
   inputConfig: {
     title: eventTitle,
     text: eventText,

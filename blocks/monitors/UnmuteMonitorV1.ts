@@ -1,5 +1,6 @@
 import { defineDatadogBlock } from "../../utils/defineDatadogBlock";
 import { monitorId } from "../shared";
+import { monitorSchema } from "../../schemas/monitor";
 
 export const unmuteMonitorV1 = defineDatadogBlock({
   name: "Unmute Monitor",
@@ -8,12 +9,7 @@ export const unmuteMonitorV1 = defineDatadogBlock({
   method: "POST",
   endpoint: "/api/v1/monitor/{monitor_id}/unmute",
   pathParams: ["monitor_id"],
-  outputJsonSchema: {
-    type: "object",
-    properties: {
-      message: { type: "string" },
-    },
-  },
+  outputJsonSchema: monitorSchema,
   inputConfig: {
     monitor_id: monitorId,
     scope: {

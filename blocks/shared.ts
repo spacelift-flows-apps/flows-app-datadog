@@ -88,7 +88,8 @@ export const monitorId = defineDatadogInputConfig({
 
 export const eventId = defineDatadogInputConfig({
   name: "Event ID",
-  description: "The ID of the event",
+  description:
+    "The UID of the event — in search/list results this is attributes.attributes.evt.uid, NOT the top-level id (which this endpoint rejects with a 404)",
   type: "string",
   required: true,
   apiRequestFieldKey: "event_id",

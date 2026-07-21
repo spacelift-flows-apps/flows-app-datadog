@@ -15,6 +15,24 @@ export const eventAttributesSchema = {
   },
 };
 
+export const searchEventAttributesSchema = {
+  type: "object",
+  properties: {
+    attributes: {
+      type: "object",
+      properties: {
+        ...eventAttributesSchema.properties,
+        status: { type: "string" },
+        service: { type: "string" },
+        timestamp: { type: "number" },
+      },
+    },
+    message: { type: "string" },
+    tags: { type: "array", items: { type: "string" } },
+    timestamp: { type: "string" },
+  },
+};
+
 export const eventSchema = {
   type: "object",
   properties: {
@@ -23,7 +41,28 @@ export const eventSchema = {
       properties: {
         id: { type: "string" },
         type: { type: "string" },
-        attributes: eventAttributesSchema,
+        attributes: searchEventAttributesSchema,
+      },
+    },
+  },
+};
+
+export const createdEventSchema = {
+  type: "object",
+  properties: {
+    status: { type: "string" },
+    event: {
+      type: "object",
+      properties: {
+        id: { type: "number" },
+        id_str: { type: "string" },
+        title: { type: "string" },
+        text: { type: "string" },
+        date_happened: { type: "number" },
+        priority: { type: "string" },
+        related_event_id: { type: "number" },
+        tags: { type: "string" },
+        url: { type: "string" },
       },
     },
   },
@@ -39,7 +78,7 @@ export const eventListSchema = {
         properties: {
           id: { type: "string" },
           type: { type: "string" },
-          attributes: eventAttributesSchema,
+          attributes: searchEventAttributesSchema,
         },
       },
     },
